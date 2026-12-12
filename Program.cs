@@ -65,7 +65,8 @@ class Program
             return;
         }
 
-        Console.WriteLine($"Datos validados para '{nombre}' con prioridad {prioridad}.");
+        tareas.Add(new Tarea(nombre, prioridad, false));
+        Console.WriteLine($"Tarea '{nombre}' agregada con prioridad {prioridad}.");
     }
 
     static void ListarTareas(List<Tarea> tareas)
