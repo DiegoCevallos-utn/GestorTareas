@@ -102,12 +102,14 @@ class Program
         if (!int.TryParse(entrada, out int numero))
         {
             Console.WriteLine("Entrada inválida. Debes ingresar un número de tarea.");
+            Console.WriteLine("----------------------------------------");
             return;
         }
 
         if (numero < 1 || numero > tareas.Count)
         {
             Console.WriteLine("El número de tarea está fuera del rango disponible.");
+            Console.WriteLine("----------------------------------------");
             return;
         }
 
@@ -117,11 +119,13 @@ class Program
         if (tareaActual.Completada)
         {
             Console.WriteLine($"La tarea '{tareaActual.Nombre}' ya estaba marcada como hecha.");
+            Console.WriteLine("----------------------------------------");
             return;
         }
 
         tareas[indice] = tareaActual with { Completada = true };
         Console.WriteLine($"Tarea '{tareas[indice].Nombre}' marcada como hecha.");
+        Console.WriteLine("----------------------------------------");
     }
 
     static void EliminarTarea(List<Tarea> tareas)
