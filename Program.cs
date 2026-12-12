@@ -97,17 +97,31 @@ class Program
 
         ListarTareas(tareas);
         Console.Write("Número de tarea a marcar como hecha: ");
-        if (int.TryParse(Console.ReadLine(), out int numero) && numero >= 1 && numero <= tareas.Count)
+        string? entrada = Console.ReadLine();
+
+        if (!int.TryParse(entrada, out int numero))
         {
-            int indice = numero - 1;
-            Tarea tareaActual = tareas[indice];
-            tareas[indice] = tareaActual with { Completada = true };
-            Console.WriteLine($"Tarea '{tareas[indice].Nombre}' marcada como hecha.");
+            Console.WriteLine("Entrada inválida. Debes ingresar un número de tarea.");
+            return;
         }
-        else
+
+        if (numero < 1 || numero > tareas.Count)
         {
-            Console.WriteLine("Número de tarea inválido.");
+            Console.WriteLine("El número de tarea está fuera del rango disponible.");
+            return;
         }
+
+        int indice = numero - 1;
+        Tarea tareaActual = tareas[indice];
+
+        if (tareaActual.Completada)
+        {
+            Console.WriteLine($"La tarea '{tareaActual.Nombre}' ya estaba marcada como hecha.");
+            return;
+        }
+
+        tareas[indice] = tareaActual with { Completada = true };
+        Console.WriteLine($"Tarea '{tareas[indice].Nombre}' marcada como hecha.");
     }
 
     static void EliminarTarea(List<Tarea> tareas)
