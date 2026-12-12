@@ -84,6 +84,7 @@ class Program
             string estado = t.Completada ? "[X]" : "[ ]";
             Console.WriteLine($"{i + 1}. {estado} {t.Nombre} (Prioridad: {t.Prioridad})");
         }
+        Console.WriteLine($"Total: {tareas.Count} tarea(s)");
     }
 
     static void MarcarComoHecha(List<Tarea> tareas)
