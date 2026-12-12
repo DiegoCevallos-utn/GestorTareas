@@ -130,7 +130,32 @@ class Program
 
     static void EliminarTarea(List<Tarea> tareas)
     {
-        // Pendiente de implementar en feature/eliminar-tarea
-        Console.WriteLine("Opción 4 en desarrollo.");
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas registradas para eliminar.");
+            return;
+        }
+
+        ListarTareas(tareas);
+        Console.Write("Número de tarea a eliminar: ");
+        string? entrada = Console.ReadLine();
+
+        if (!int.TryParse(entrada, out int numero))
+        {
+            Console.WriteLine("Entrada inválida. Debes ingresar un número de tarea.");
+            return;
+        }
+
+        if (numero < 1 || numero > tareas.Count)
+        {
+            Console.WriteLine("El número de tarea está fuera del rango disponible.");
+            return;
+        }
+
+        int indice = numero - 1;
+        string nombreEliminado = tareas[indice].Nombre;
+        tareas.RemoveAt(indice);
+        Console.WriteLine($"Tarea '{nombreEliminado}' eliminada. Tareas restantes: {tareas.Count}");
+        Console.WriteLine("----------------------------------------");
     }
 }
