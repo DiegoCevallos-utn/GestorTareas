@@ -132,22 +132,29 @@ class Program
     {
         if (tareas.Count == 0)
         {
-            Console.WriteLine("No hay tareas registradas.");
+            Console.WriteLine("No hay tareas registradas para eliminar.");
             return;
         }
 
         ListarTareas(tareas);
         Console.Write("Número de tarea a eliminar: ");
-        if (int.TryParse(Console.ReadLine(), out int numero) && numero >= 1 && numero <= tareas.Count)
+        string? entrada = Console.ReadLine();
+
+        if (!int.TryParse(entrada, out int numero))
         {
-            int indice = numero - 1;
-            string nombreEliminado = tareas[indice].Nombre;
-            tareas.RemoveAt(indice);
-            Console.WriteLine($"Tarea '{nombreEliminado}' eliminada.");
+            Console.WriteLine("Entrada inválida. Debes ingresar un número de tarea.");
+            return;
         }
-        else
+
+        if (numero < 1 || numero > tareas.Count)
         {
-            Console.WriteLine("Número de tarea inválido.");
+            Console.WriteLine("El número de tarea está fuera del rango disponible.");
+            return;
         }
+
+        int indice = numero - 1;
+        string nombreEliminado = tareas[indice].Nombre;
+        tareas.RemoveAt(indice);
+        Console.WriteLine($"Tarea '{nombreEliminado}' eliminada. Tareas restantes: {tareas.Count}");
     }
 }
