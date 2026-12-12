@@ -71,8 +71,16 @@ class Program
 
     static void ListarTareas(List<Tarea> tareas)
     {
-        // Pendiente de implementar en feature/listar-tareas
-        Console.WriteLine("Opción 2 en desarrollo.");
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas registradas.");
+            return;
+        }
+
+        for (int i = 0; i < tareas.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {tareas[i].Nombre}");
+        }
     }
 
     static void MarcarComoHecha(List<Tarea> tareas)
