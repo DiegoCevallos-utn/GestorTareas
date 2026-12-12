@@ -156,5 +156,6 @@ class Program
         string nombreEliminado = tareas[indice].Nombre;
         tareas.RemoveAt(indice);
         Console.WriteLine($"Tarea '{nombreEliminado}' eliminada. Tareas restantes: {tareas.Count}");
+        Console.WriteLine("----------------------------------------");
     }
 }
