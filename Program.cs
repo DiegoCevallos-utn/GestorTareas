@@ -89,8 +89,25 @@ class Program
 
     static void MarcarComoHecha(List<Tarea> tareas)
     {
-        // Pendiente de implementar en feature/marcar-hecha
-        Console.WriteLine("Opción 3 en desarrollo.");
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas registradas.");
+            return;
+        }
+
+        ListarTareas(tareas);
+        Console.Write("Número de tarea a marcar como hecha: ");
+        if (int.TryParse(Console.ReadLine(), out int numero) && numero >= 1 && numero <= tareas.Count)
+        {
+            int indice = numero - 1;
+            Tarea tareaActual = tareas[indice];
+            tareas[indice] = tareaActual with { Completada = true };
+            Console.WriteLine($"Tarea '{tareas[indice].Nombre}' marcada como hecha.");
+        }
+        else
+        {
+            Console.WriteLine("Número de tarea inválido.");
+        }
     }
 
     static void EliminarTarea(List<Tarea> tareas)
