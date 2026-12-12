@@ -50,8 +50,22 @@ class Program
 
     static void AgregarTarea(List<Tarea> tareas)
     {
-        // Pendiente de implementar en feature/agregar-tarea
-        Console.WriteLine("Opción 1 en desarrollo.");
+        Console.Write("Nombre de la tarea: ");
+        string nombre = (Console.ReadLine() ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            Console.WriteLine("El nombre de la tarea no puede estar vacío.");
+            return;
+        }
+
+        Console.Write("Prioridad (1 = Alta, 2 = Media, 3 = Baja): ");
+        if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+        {
+            Console.WriteLine("Prioridad no válida. Ingresa un número del 1 al 3.");
+            return;
+        }
+
+        Console.WriteLine($"Datos validados para '{nombre}' con prioridad {prioridad}.");
     }
 
     static void ListarTareas(List<Tarea> tareas)
