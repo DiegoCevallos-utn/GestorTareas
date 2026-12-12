@@ -1,1 +1,74 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+record Tarea(string Nombre, int Prioridad, bool Completada);
+
+class Program
+{
+    static void Main()
+    {
+        var tareas = new List<Tarea>();
+        bool salir = false;
+
+        while (!salir)
+        {
+            Console.WriteLine("\n=== GESTOR DE TAREAS ===");
+            Console.WriteLine("1. Agregar tarea");
+            Console.WriteLine("2. Listar tareas");
+            Console.WriteLine("3. Marcar como hecha");
+            Console.WriteLine("4. Eliminar tarea");
+            Console.WriteLine("5. Salir");
+            Console.Write("Elige una opción: ");
+
+            string? opcion = Console.ReadLine();
+
+            switch (opcion)
+            {
+                case "1":
+                    AgregarTarea(tareas);
+                    break;
+                case "2":
+                    ListarTareas(tareas);
+                    break;
+                case "3":
+                    MarcarComoHecha(tareas);
+                    break;
+                case "4":
+                    EliminarTarea(tareas);
+                    break;
+                case "5":
+                    salir = true;
+                    Console.WriteLine("Saliendo del programa...");
+                    break;
+                default:
+                    Console.WriteLine("Opción no válida. Intenta de nuevo.");
+                    break;
+            }
+        }
+    }
+
+    static void AgregarTarea(List<Tarea> tareas)
+    {
+        // Pendiente de implementar en feature/agregar-tarea
+        Console.WriteLine("Opción 1 en desarrollo.");
+    }
+
+    static void ListarTareas(List<Tarea> tareas)
+    {
+        // Pendiente de implementar en feature/listar-tareas
+        Console.WriteLine("Opción 2 en desarrollo.");
+    }
+
+    static void MarcarComoHecha(List<Tarea> tareas)
+    {
+        // Pendiente de implementar en feature/marcar-hecha
+        Console.WriteLine("Opción 3 en desarrollo.");
+    }
+
+    static void EliminarTarea(List<Tarea> tareas)
+    {
+        // Pendiente de implementar en feature/eliminar-tarea
+        Console.WriteLine("Opción 4 en desarrollo.");
+    }
+}
