@@ -77,9 +77,12 @@ class Program
             return;
         }
 
+        Console.WriteLine("\n--- Lista de Tareas ---");
         for (int i = 0; i < tareas.Count; i++)
         {
-            Console.WriteLine($"{i + 1}. {tareas[i].Nombre}");
+            var t = tareas[i];
+            string estado = t.Completada ? "[X]" : "[ ]";
+            Console.WriteLine($"{i + 1}. {estado} {t.Nombre} (Prioridad: {t.Prioridad})");
         }
     }
 
